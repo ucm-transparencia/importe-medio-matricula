@@ -1,0 +1,2983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Importe medio de matrícula — UCM 2025-2026 vs 2024-2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ucm: #b71234;
+  --ucm-dark: #7a0b21;
+  --bg: #f4f3f0;
+  --surface: #ffffff;
+  --border: #e0ddd8;
+  --text: #1a1a1a;
+  --muted: #6b6560;
+  --new2526: #1a1a1a;
+  --prev-col: #7a7470;
+  --up: #c0392b;
+  --dn: #1a6b3c;
+  --eq: #5a5a5a;
+  --stripe: #faf9f7;
+  --fac-bg: #f0ede8;
+  --mono: "IBM Plex Mono", monospace;
+  --sans: "IBM Plex Sans", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--ucm);
+  color: #fff;
+  padding: 20px 32px 16px;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.site-header h1 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  flex: 1;
+}
+.site-header .vs-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 4px 10px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* ── SUMMARY STRIP ── */
+.summary-strip {
+  background: var(--ucm-dark);
+  color: rgba(255,255,255,0.9);
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+.summary-strip .stat {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px 20px;
+  border-right: 1px solid rgba(255,255,255,0.12);
+  text-align: center;
+}
+.summary-strip .stat:last-child { border-right: none; }
+.summary-strip .stat-val {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 600;
+  display: block;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.summary-strip .stat-lbl {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  opacity: 0.7;
+}
+
+/* ── CONTROLS ── */
+.controls-bar {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 18px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.18s;
+  letter-spacing: 0.02em;
+}
+.tab-btn:hover { border-color: var(--ucm); color: var(--ucm); }
+.tab-btn.active {
+  background: var(--ucm);
+  border-color: var(--ucm);
+  color: #fff;
+}
+.controls-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.search-box {
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 7px 12px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  width: 220px;
+  outline: none;
+  transition: border-color 0.18s;
+}
+.search-box:focus { border-color: var(--ucm); }
+.search-box::placeholder { color: var(--muted); }
+
+.export-btn {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border: 2px solid currentColor;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.18s;
+  letter-spacing: 0.03em;
+}
+.export-btn.xlsx { color: #1D6F42; }
+.export-btn.csv  { color: #555; }
+.export-btn:hover { opacity: 0.75; }
+
+/* ── LEGEND ── */
+.legend-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 11px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.legend-bar span { display: flex; align-items: center; gap: 5px; }
+.badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.badge.up  { background: #fdecea; color: var(--up); }
+.badge.dn  { background: #e8f5ee; color: var(--dn); }
+.badge.eq  { background: #f0f0f0; color: var(--eq); }
+.badge.new { background: #fff3cd; color: #7a5c00; }
+
+/* ── MAIN ── */
+main { padding: 24px 32px 60px; }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── TABLE ── */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+thead tr {
+  background: var(--text);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+thead th {
+  padding: 10px 12px;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+thead th.num { text-align: right; }
+
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+tbody tr:nth-child(even) { background: var(--stripe); }
+tbody tr:hover { background: #fff5f6 !important; }
+
+td { padding: 8px 12px; vertical-align: middle; }
+
+.fac-cell {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ucm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  width: 190px;
+  min-width: 160px;
+  vertical-align: top;
+  padding-top: 10px;
+  line-height: 1.3;
+  border-left: 3px solid transparent;
+}
+/* show border only when fac is non-empty */
+.fac-cell:not(:empty) {
+  border-left: 3px solid var(--ucm);
+  background: var(--fac-bg) !important;
+}
+.plan-cell { line-height: 1.35; }
+.num-cell {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+.cur2526 { font-weight: 700; color: var(--text); }
+.prev    { color: var(--prev-col); }
+.delta   { text-align: center; }
+
+/* hidden rows from search */
+tr.hidden { display: none; }
+
+/* ── COUNT BADGE ── */
+.count-info {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--surface);
+  border-top: 2px solid var(--border);
+  padding: 16px 32px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+footer a { color: var(--ucm); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .site-header, .controls-bar, main, .legend-bar { padding-left: 16px; padding-right: 16px; }
+  .search-box { width: 140px; }
+  .summary-strip .stat { min-width: 90px; padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>🎓 Importe medio de matrícula por alumno/a y titulación — UCM · Portal de Transparencia</h1>
+  <div class="vs-badge">2025-2026 vs 2024-2025</div>
+</header>
+
+<div class="summary-strip">
+  <div class="stat"><span class="stat-val">103</span><span class="stat-lbl">Grados</span></div>
+  <div class="stat"><span class="stat-val">166</span><span class="stat-lbl">Másteres</span></div>
+  <div class="stat"><span class="stat-val">44</span><span class="stat-lbl">Doctorados</span></div>
+  <div class="stat"><span class="stat-val">313</span><span class="stat-lbl">Titulaciones</span></div>
+  <div class="stat"><span class="stat-val" style="color:#ffd0d0">15</span><span class="stat-lbl">Nuevas 25-26</span></div>
+</div>
+
+<div class="controls-bar">
+  <button class="tab-btn active" onclick="switchTab('grado',this)">Grado</button>
+  <button class="tab-btn" onclick="switchTab('master',this)">Máster</button>
+  <button class="tab-btn" onclick="switchTab('doctorado',this)">Doctorado</button>
+  <div class="controls-right">
+    <input type="search" class="search-box" id="search-input"
+           placeholder="Buscar titulación o facultad…"
+           oninput="filterTable(this.value)">
+    <button class="export-btn xlsx" onclick="exportXLSX()">⬇ Excel</button>
+    <button class="export-btn csv"  onclick="exportCSV()">⬇ CSV</button>
+  </div>
+</div>
+
+<div class="legend-bar">
+  <span><span class="badge up">▲ +x%</span> Subida respecto a 2024-25</span>
+  <span><span class="badge dn">▼ −x%</span> Bajada respecto a 2024-25</span>
+  <span><span class="badge new">Nuevo</span> Titulación nueva en 2025-26</span>
+  <span><span class="badge eq">=</span> Sin variación</span>
+</div>
+
+<main>
+
+<!-- GRADO -->
+<div id="tab-grado" class="tab-panel active">
+  <p class="count-info" id="count-grado">103 titulaciones</p>
+  <div class="table-wrap">
+    <table id="tbl-grado">
+      <thead><tr>
+        <th>Centro</th>
+        <th>Plan de estudios</th>
+        <th class="num">Estud. 25-26</th>
+        <th class="num">Importe 25-26</th>
+        <th class="num">Importe 24-25</th>
+        <th class="num" style="text-align:center">Variación</th>
+      </tr></thead>
+      <tbody>
+<tr>
+      <td class="fac-cell">Facultad de Bellas Artes</td>
+      <td class="plan-cell">Grado en Bellas Artes (0800)</td>
+      <td class="num-cell">1.130</td>
+      <td class="num-cell cur2526">650,33 €</td>
+      <td class="num-cell prev">647,46 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +0.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Conservación y Restauración del Patrimonio Cultural (0865)</td>
+      <td class="num-cell">242</td>
+      <td class="num-cell cur2526">799,09 €</td>
+      <td class="num-cell prev">726,43 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +10.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Diseño (0866)</td>
+      <td class="num-cell">380</td>
+      <td class="num-cell cur2526">752,69 €</td>
+      <td class="num-cell prev">701,41 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +7.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Biológicas</td>
+      <td class="plan-cell">Grado en Biología (Plan 2018) (080C)</td>
+      <td class="num-cell">1.277</td>
+      <td class="num-cell cur2526">1.003,21 €</td>
+      <td class="num-cell prev">930,58 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +7.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias de la Documentación</td>
+      <td class="plan-cell">Grado en Información y Documentación (2019) (080J)</td>
+      <td class="num-cell">181</td>
+      <td class="num-cell cur2526">832,30 €</td>
+      <td class="num-cell prev">816,94 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +1.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias de la Información</td>
+      <td class="plan-cell">Grado en Comunicación Audiovisual (0853)</td>
+      <td class="num-cell">582</td>
+      <td class="num-cell cur2526">911,57 €</td>
+      <td class="num-cell prev">788,06 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +15.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Periodismo (0851)</td>
+      <td class="num-cell">1.464</td>
+      <td class="num-cell cur2526">757,72 €</td>
+      <td class="num-cell prev">715,76 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +5.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Publicidad y Relaciones Públicas (0852)</td>
+      <td class="num-cell">573</td>
+      <td class="num-cell cur2526">761,53 €</td>
+      <td class="num-cell prev">750,60 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +1.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Económicas y Empresariales</td>
+      <td class="plan-cell">Doble Grado ADE – Ingeniería Informática (DT31)</td>
+      <td class="num-cell">217</td>
+      <td class="num-cell cur2526">1.120,47 €</td>
+      <td class="num-cell prev">1.124,68 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Economía – Matemáticas y Estadística 2019 (DT30)</td>
+      <td class="num-cell">61</td>
+      <td class="num-cell cur2526">905,02 €</td>
+      <td class="num-cell prev">989,38 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -8.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Economía – Relaciones Internacionales (DT24)</td>
+      <td class="num-cell">161</td>
+      <td class="num-cell cur2526">750,11 €</td>
+      <td class="num-cell prev">791,00 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -5.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Economía – Matemáticas y Ciencia de Datos (DT47)</td>
+      <td class="num-cell">152</td>
+      <td class="num-cell cur2526">989,11 €</td>
+      <td class="num-cell prev">872,16 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +13.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Administración y Dirección de Empresas (0836)</td>
+      <td class="num-cell">1.201</td>
+      <td class="num-cell cur2526">1.084,66 €</td>
+      <td class="num-cell prev">1.090,80 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Economía (0837)</td>
+      <td class="num-cell">854</td>
+      <td class="num-cell cur2526">1.191,99 €</td>
+      <td class="num-cell prev">1.188,42 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +0.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Finanzas, Banca y Seguros (0895)</td>
+      <td class="num-cell">267</td>
+      <td class="num-cell cur2526">1.297,93 €</td>
+      <td class="num-cell prev">1.355,07 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -4.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Físicas</td>
+      <td class="plan-cell">Doble Grado en Matemáticas y Física 2019 (DT28)</td>
+      <td class="num-cell">141</td>
+      <td class="num-cell cur2526">846,41 €</td>
+      <td class="num-cell prev">850,60 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Física (0808)</td>
+      <td class="num-cell">1.081</td>
+      <td class="num-cell cur2526">982,19 €</td>
+      <td class="num-cell prev">989,27 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Ingeniería de Materiales (0887)</td>
+      <td class="num-cell">214</td>
+      <td class="num-cell cur2526">1.547,81 €</td>
+      <td class="num-cell prev">1.536,54 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +0.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Ingeniería Electrónica de Comunicaciones 2020 (080R)</td>
+      <td class="num-cell">229</td>
+      <td class="num-cell cur2526">1.234,31 €</td>
+      <td class="num-cell prev">1.298,86 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -5.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Geológicas</td>
+      <td class="plan-cell">Grado en Geología (0809)</td>
+      <td class="num-cell">365</td>
+      <td class="num-cell cur2526">1.164,96 €</td>
+      <td class="num-cell prev">1.195,99 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -2.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Ingeniería Geológica (0879)</td>
+      <td class="num-cell">137</td>
+      <td class="num-cell cur2526">1.067,64 €</td>
+      <td class="num-cell prev">1.126,41 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -5.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Matemáticas</td>
+      <td class="plan-cell">Grado en Ingeniería Matemática (0802)</td>
+      <td class="num-cell">317</td>
+      <td class="num-cell cur2526">979,29 €</td>
+      <td class="num-cell prev">995,68 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -1.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Matemáticas (0803)</td>
+      <td class="num-cell">683</td>
+      <td class="num-cell cur2526">843,73 €</td>
+      <td class="num-cell prev">841,76 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +0.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Matemáticas y Ciencia de Datos (081F)</td>
+      <td class="num-cell">191</td>
+      <td class="num-cell cur2526">821,50 €</td>
+      <td class="num-cell prev">785,02 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Políticas y Sociología</td>
+      <td class="plan-cell">Doble Grado Derecho y Ciencias Políticas 2020 (DT36)</td>
+      <td class="num-cell">83</td>
+      <td class="num-cell cur2526">920,23 €</td>
+      <td class="num-cell prev">961,89 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -4.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Derecho y Ciencias Políticas 2023 (DT49)</td>
+      <td class="num-cell">169</td>
+      <td class="num-cell cur2526">1.047,98 €</td>
+      <td class="num-cell prev">889,09 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +17.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado GAP – Economía (DT25)</td>
+      <td class="num-cell">141</td>
+      <td class="num-cell cur2526">1.166,93 €</td>
+      <td class="num-cell prev">953,12 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +22.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Sociología – Relaciones Internacionales (DT46)</td>
+      <td class="num-cell">180</td>
+      <td class="num-cell cur2526">872,94 €</td>
+      <td class="num-cell prev">867,22 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +0.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Sociología – RRII y Experto en Desarrollo (DT10)</td>
+      <td class="num-cell">70</td>
+      <td class="num-cell cur2526">784,85 €</td>
+      <td class="num-cell prev">839,11 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -6.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Antropología Social y Cultural (0818)</td>
+      <td class="num-cell">161</td>
+      <td class="num-cell cur2526">925,37 €</td>
+      <td class="num-cell prev">880,36 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +5.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Ciencias Políticas (0838)</td>
+      <td class="num-cell">180</td>
+      <td class="num-cell cur2526">782,47 €</td>
+      <td class="num-cell prev">746,26 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Ciencias Políticas 2023 (081I)</td>
+      <td class="num-cell">381</td>
+      <td class="num-cell cur2526">673,22 €</td>
+      <td class="num-cell prev">584,86 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +15.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Gestión y Administración Pública Plan 2018 (080A)</td>
+      <td class="num-cell">290</td>
+      <td class="num-cell cur2526">845,30 €</td>
+      <td class="num-cell prev">857,36 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -1.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Relaciones Internacionales (0840)</td>
+      <td class="num-cell">333</td>
+      <td class="num-cell cur2526">875,32 €</td>
+      <td class="num-cell prev">788,49 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +11.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Sociología (0819)</td>
+      <td class="num-cell">507</td>
+      <td class="num-cell cur2526">826,29 €</td>
+      <td class="num-cell prev">807,23 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +2.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Químicas</td>
+      <td class="plan-cell">Doble Grado Química – Bioquímica (DT23)</td>
+      <td class="num-cell">95</td>
+      <td class="num-cell cur2526">892,61 €</td>
+      <td class="num-cell prev">804,09 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +11.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Bioquímica (0849)</td>
+      <td class="num-cell">191</td>
+      <td class="num-cell cur2526">715,46 €</td>
+      <td class="num-cell prev">760,37 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -5.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Ingeniería Química (0824)</td>
+      <td class="num-cell">386</td>
+      <td class="num-cell cur2526">1.245,22 €</td>
+      <td class="num-cell prev">1.138,56 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +9.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Química (0823)</td>
+      <td class="num-cell">906</td>
+      <td class="num-cell cur2526">1.130,96 €</td>
+      <td class="num-cell prev">1.060,35 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +6.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Comercio y Turismo</td>
+      <td class="plan-cell">Doble Grado Turismo – Comercio (DT12)</td>
+      <td class="num-cell">244</td>
+      <td class="num-cell cur2526">955,42 €</td>
+      <td class="num-cell prev">944,74 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +1.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Comercio (0831)</td>
+      <td class="num-cell">981</td>
+      <td class="num-cell cur2526">1.088,55 €</td>
+      <td class="num-cell prev">1.025,95 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +6.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Turismo (0810)</td>
+      <td class="num-cell">659</td>
+      <td class="num-cell cur2526">1.337,26 €</td>
+      <td class="num-cell prev">1.191,95 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +12.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Derecho</td>
+      <td class="plan-cell">Bachelor of European Studies (081H)</td>
+      <td class="num-cell">367</td>
+      <td class="num-cell cur2526">—</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Bachelor of European Studies (081Q)</td>
+      <td class="num-cell">289</td>
+      <td class="num-cell cur2526">—</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Derecho – ADE 2020 (DT35)</td>
+      <td class="num-cell">532</td>
+      <td class="num-cell cur2526">946,33 €</td>
+      <td class="num-cell prev">1.006,12 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -5.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Derecho – RRLL y RRHH 2020 (DT33)</td>
+      <td class="num-cell">287</td>
+      <td class="num-cell cur2526">958,53 €</td>
+      <td class="num-cell prev">921,88 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Derecho – Estudios Jurídico Militares (DT45)</td>
+      <td class="num-cell">207</td>
+      <td class="num-cell cur2526">923,34 €</td>
+      <td class="num-cell prev">866,16 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +6.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Criminología (0891)</td>
+      <td class="num-cell">204</td>
+      <td class="num-cell cur2526">665,50 €</td>
+      <td class="num-cell prev">646,41 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +3.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Derecho (0848)</td>
+      <td class="num-cell">96</td>
+      <td class="num-cell cur2526">507,87 €</td>
+      <td class="num-cell prev">476,71 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +6.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Derecho 2020 (080M)</td>
+      <td class="num-cell">3.421</td>
+      <td class="num-cell cur2526">1.028,16 €</td>
+      <td class="num-cell prev">952,49 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +7.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Relaciones Laborales y RRHH 2020 (080N)</td>
+      <td class="num-cell">465</td>
+      <td class="num-cell cur2526">771,92 €</td>
+      <td class="num-cell prev">689,71 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +11.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Educación</td>
+      <td class="plan-cell">Doble Grado Maestro Ed. Primaria – Pedagogía 2021 (DT44)</td>
+      <td class="num-cell">243</td>
+      <td class="num-cell cur2526">717,60 €</td>
+      <td class="num-cell prev">684,57 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Maestro Ed. Infantil – Maestro Ed. Primaria (DT15)</td>
+      <td class="num-cell">215</td>
+      <td class="num-cell cur2526">768,53 €</td>
+      <td class="num-cell prev">679,78 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +13.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Maestro Ed. Infantil – Pedagogía 2021 (DT43)</td>
+      <td class="num-cell">230</td>
+      <td class="num-cell cur2526">702,54 €</td>
+      <td class="num-cell prev">712,38 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -1.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Educación Social (0813)</td>
+      <td class="num-cell">368</td>
+      <td class="num-cell cur2526">482,58 €</td>
+      <td class="num-cell prev">452,37 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +6.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Maestro en Educación Infantil (0815)</td>
+      <td class="num-cell">768</td>
+      <td class="num-cell cur2526">558,02 €</td>
+      <td class="num-cell prev">499,18 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +11.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Maestro en Educación Primaria (0814)</td>
+      <td class="num-cell">986</td>
+      <td class="num-cell cur2526">579,01 €</td>
+      <td class="num-cell prev">557,45 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +3.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Pedagogía (0816)</td>
+      <td class="num-cell">368</td>
+      <td class="num-cell cur2526">582,72 €</td>
+      <td class="num-cell prev">586,57 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Enfermería, Fisioterapia y Podología</td>
+      <td class="plan-cell">Grado en Enfermería 2020 (080O)</td>
+      <td class="num-cell">1.100</td>
+      <td class="num-cell cur2526">833,46 €</td>
+      <td class="num-cell prev">835,18 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Fisioterapia 2020 (080Q)</td>
+      <td class="num-cell">312</td>
+      <td class="num-cell cur2526">886,92 €</td>
+      <td class="num-cell prev">828,30 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +7.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Podología 2020 (080P)</td>
+      <td class="num-cell">273</td>
+      <td class="num-cell cur2526">1.010,20 €</td>
+      <td class="num-cell prev">880,49 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +14.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Estudios Estadísticos</td>
+      <td class="plan-cell">Grado en Ciencia de los Datos Aplicada (081C)</td>
+      <td class="num-cell">179</td>
+      <td class="num-cell cur2526">1.146,67 €</td>
+      <td class="num-cell prev">1.172,74 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -2.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Estadística Aplicada (0825)</td>
+      <td class="num-cell">441</td>
+      <td class="num-cell cur2526">1.345,05 €</td>
+      <td class="num-cell prev">1.220,73 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +10.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Farmacia</td>
+      <td class="plan-cell">Doble Grado Farmacia – Nutrición Humana y Dietética 2019 (DT29)</td>
+      <td class="num-cell">135</td>
+      <td class="num-cell cur2526">1.081,90 €</td>
+      <td class="num-cell prev">1.139,99 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -5.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Farmacia 2019 (080D)</td>
+      <td class="num-cell">2.077</td>
+      <td class="num-cell cur2526">1.190,81 €</td>
+      <td class="num-cell prev">1.150,11 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +3.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Filología</td>
+      <td class="plan-cell">Grado en Español: Lengua y Literatura 2021 (081B)</td>
+      <td class="num-cell">428</td>
+      <td class="num-cell cur2526">831,52 €</td>
+      <td class="num-cell prev">751,80 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +10.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Estudios Ingleses (0835)</td>
+      <td class="num-cell">93</td>
+      <td class="num-cell cur2526">832,21 €</td>
+      <td class="num-cell prev">855,49 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -2.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Estudios Ingleses 2022 (081G)</td>
+      <td class="num-cell">581</td>
+      <td class="num-cell cur2526">727,34 €</td>
+      <td class="num-cell prev">708,75 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +2.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Estudios Teatrales (081K)</td>
+      <td class="num-cell">81</td>
+      <td class="num-cell cur2526">643,96 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Filología Clásica (0832)</td>
+      <td class="num-cell">182</td>
+      <td class="num-cell cur2526">686,66 €</td>
+      <td class="num-cell prev">683,72 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +0.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Lenguas Modernas y sus Literaturas (0842)</td>
+      <td class="num-cell">390</td>
+      <td class="num-cell cur2526">918,10 €</td>
+      <td class="num-cell prev">971,07 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -5.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Lingüística y Lenguas Aplicadas 2019 (080K)</td>
+      <td class="num-cell">163</td>
+      <td class="num-cell cur2526">1.132,76 €</td>
+      <td class="num-cell prev">1.284,74 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -11.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Literatura General y Comparada (0893)</td>
+      <td class="num-cell">226</td>
+      <td class="num-cell cur2526">903,31 €</td>
+      <td class="num-cell prev">858,24 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +5.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Traducción e Interpretación (0897)</td>
+      <td class="num-cell">246</td>
+      <td class="num-cell cur2526">606,09 €</td>
+      <td class="num-cell prev">592,81 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +2.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Filosofía</td>
+      <td class="plan-cell">Doble Grado CC. Políticas – Filosofía 2023 (DT50)</td>
+      <td class="num-cell">125</td>
+      <td class="num-cell cur2526">800,69 €</td>
+      <td class="num-cell prev">773,24 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +3.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado CC. Políticas – Filosofía (DT09)</td>
+      <td class="num-cell">104</td>
+      <td class="num-cell cur2526">812,90 €</td>
+      <td class="num-cell prev">724,76 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +12.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Derecho y Filosofía 2020 (DT34)</td>
+      <td class="num-cell">262</td>
+      <td class="num-cell cur2526">1.021,01 €</td>
+      <td class="num-cell prev">904,21 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +12.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Filosofía (0820)</td>
+      <td class="num-cell">567</td>
+      <td class="num-cell cur2526">822,51 €</td>
+      <td class="num-cell prev">809,68 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +1.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Geografía e Historia</td>
+      <td class="plan-cell">Doble Grado Historia y Filología Clásica (DT07)</td>
+      <td class="num-cell">56</td>
+      <td class="num-cell cur2526">680,11 €</td>
+      <td class="num-cell prev">693,33 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -1.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doble Grado Historia – Filología Clásica 2023 (DT51)</td>
+      <td class="num-cell">77</td>
+      <td class="num-cell cur2526">654,19 €</td>
+      <td class="num-cell prev">552,46 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +18.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Arqueología (0862)</td>
+      <td class="num-cell">204</td>
+      <td class="num-cell cur2526">869,45 €</td>
+      <td class="num-cell prev">797,01 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +9.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Geografía y Ordenación del Territorio (0827)</td>
+      <td class="num-cell">145</td>
+      <td class="num-cell cur2526">1.021,44 €</td>
+      <td class="num-cell prev">978,23 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Historia (0828)</td>
+      <td class="num-cell">948</td>
+      <td class="num-cell cur2526">750,62 €</td>
+      <td class="num-cell prev">746,20 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +0.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Historia del Arte (0826)</td>
+      <td class="num-cell">756</td>
+      <td class="num-cell cur2526">746,49 €</td>
+      <td class="num-cell prev">818,29 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -8.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Musicología (0889)</td>
+      <td class="num-cell">183</td>
+      <td class="num-cell cur2526">729,71 €</td>
+      <td class="num-cell prev">633,12 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +15.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Informática</td>
+      <td class="plan-cell">Doble Grado Ingeniería Informática – Matemáticas 2019 (DT32)</td>
+      <td class="num-cell">170</td>
+      <td class="num-cell cur2526">1.048,50 €</td>
+      <td class="num-cell prev">956,03 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +9.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Desarrollo de Videojuegos 2019 (080H)</td>
+      <td class="num-cell">237</td>
+      <td class="num-cell cur2526">877,15 €</td>
+      <td class="num-cell prev">919,96 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -4.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Ingeniería de Computadores 2019 (080F)</td>
+      <td class="num-cell">306</td>
+      <td class="num-cell cur2526">1.392,28 €</td>
+      <td class="num-cell prev">1.351,36 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +3.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Ingeniería de Datos e Inteligencia Artificial (081D)</td>
+      <td class="num-cell">119</td>
+      <td class="num-cell cur2526">906,90 €</td>
+      <td class="num-cell prev">914,26 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Ingeniería del Software 2019 (080G)</td>
+      <td class="num-cell">382</td>
+      <td class="num-cell cur2526">1.178,41 €</td>
+      <td class="num-cell prev">1.276,03 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -7.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Ingeniería Informática 2019 (080E)</td>
+      <td class="num-cell">587</td>
+      <td class="num-cell cur2526">1.162,42 €</td>
+      <td class="num-cell prev">1.172,39 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Medicina</td>
+      <td class="plan-cell">Grado en Medicina (0805)</td>
+      <td class="num-cell">1.507</td>
+      <td class="num-cell cur2526">1.148,66 €</td>
+      <td class="num-cell prev">1.019,46 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +12.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Medicina Plan 2025 (081P)</td>
+      <td class="num-cell">289</td>
+      <td class="num-cell cur2526">572,88 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Nutrición Humana y Dietética (0864)</td>
+      <td class="num-cell">286</td>
+      <td class="num-cell cur2526">1.078,20 €</td>
+      <td class="num-cell prev">1.035,85 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Terapia Ocupacional (0878)</td>
+      <td class="num-cell">298</td>
+      <td class="num-cell cur2526">612,34 €</td>
+      <td class="num-cell prev">593,06 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +3.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Odontología</td>
+      <td class="plan-cell">Grado en Odontología (0822)</td>
+      <td class="num-cell">557</td>
+      <td class="num-cell cur2526">1.014,07 €</td>
+      <td class="num-cell prev">969,73 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Óptica y Optometría</td>
+      <td class="plan-cell">Grado en Óptica y Optometría (0801)</td>
+      <td class="num-cell">689</td>
+      <td class="num-cell cur2526">1.214,77 €</td>
+      <td class="num-cell prev">1.127,00 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +7.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Psicología</td>
+      <td class="plan-cell">Doble Grado Psicología – Logopedia 2020 (DT37)</td>
+      <td class="num-cell">285</td>
+      <td class="num-cell cur2526">839,59 €</td>
+      <td class="num-cell prev">777,25 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +8.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Logopedia Plan 2018 (080B)</td>
+      <td class="num-cell">247</td>
+      <td class="num-cell cur2526">612,57 €</td>
+      <td class="num-cell prev">587,78 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Psicología 2020 (080S)</td>
+      <td class="num-cell">1.620</td>
+      <td class="num-cell cur2526">738,03 €</td>
+      <td class="num-cell prev">749,67 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -1.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Trabajo Social</td>
+      <td class="plan-cell">Grado en Trabajo Social (0830)</td>
+      <td class="num-cell">1.120</td>
+      <td class="num-cell cur2526">559,88 €</td>
+      <td class="num-cell prev">551,03 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +1.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Veterinaria</td>
+      <td class="plan-cell">Grado en Ciencia y Tecnología de los Alimentos (0885)</td>
+      <td class="num-cell">371</td>
+      <td class="num-cell cur2526">1.177,63 €</td>
+      <td class="num-cell prev">1.172,70 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +0.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Grado en Veterinaria (0861)</td>
+      <td class="num-cell">927</td>
+      <td class="num-cell cur2526">1.258,27 €</td>
+      <td class="num-cell prev">1.229,33 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +2.4%</span></td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MÁSTER -->
+<div id="tab-master" class="tab-panel">
+  <p class="count-info" id="count-master">166 titulaciones</p>
+  <div class="table-wrap">
+    <table id="tbl-master">
+      <thead><tr>
+        <th>Centro</th>
+        <th>Plan de estudios</th>
+        <th class="num">Estud. 25-26</th>
+        <th class="num">Importe 25-26</th>
+        <th class="num">Importe 24-25</th>
+        <th class="num" style="text-align:center">Variación</th>
+      </tr></thead>
+      <tbody>
+<tr>
+      <td class="fac-cell">Facultad de Bellas Artes</td>
+      <td class="plan-cell">M.U. en Conservación del Patrimonio Cultural (060Q)</td>
+      <td class="num-cell">36</td>
+      <td class="num-cell cur2526">1.613,86 €</td>
+      <td class="num-cell prev">1.628,07 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Dibujo y Gráfica Contemporánea (067Z)</td>
+      <td class="num-cell">29</td>
+      <td class="num-cell cur2526">1.749,37 €</td>
+      <td class="num-cell prev">2.290,69 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -23.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Diseño (060R)</td>
+      <td class="num-cell">46</td>
+      <td class="num-cell cur2526">1.711,06 €</td>
+      <td class="num-cell prev">1.645,36 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Educación Artística en Instituciones Sociales y Culturales (063N)</td>
+      <td class="num-cell">32</td>
+      <td class="num-cell cur2526">2.131,70 €</td>
+      <td class="num-cell prev">1.560,00 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +36.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Escultura Contemporánea (067U)</td>
+      <td class="num-cell">27</td>
+      <td class="num-cell cur2526">2.028,92 €</td>
+      <td class="num-cell prev">1.818,73 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +11.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Investigación en Arte y Creación (0642)</td>
+      <td class="num-cell">67</td>
+      <td class="num-cell cur2526">2.166,51 €</td>
+      <td class="num-cell prev">2.186,49 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Biológicas</td>
+      <td class="plan-cell">M.U. en Antropología Física: Evolución y Diversidad Humanas (069R)</td>
+      <td class="num-cell">26</td>
+      <td class="num-cell cur2526">1.313,31 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Biología de la Conservación (064J)</td>
+      <td class="num-cell">32</td>
+      <td class="num-cell cur2526">1.933,02 €</td>
+      <td class="num-cell prev">1.494,71 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +29.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Biología Sanitaria (065P)</td>
+      <td class="num-cell">87</td>
+      <td class="num-cell cur2526">1.181,64 €</td>
+      <td class="num-cell prev">1.201,60 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -1.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Biología Vegetal Aplicada (062C)</td>
+      <td class="num-cell">13</td>
+      <td class="num-cell cur2526">2.896,72 €</td>
+      <td class="num-cell prev">1.405,63 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +106.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Biotecnología Industrial y Ambiental (064H)</td>
+      <td class="num-cell">71</td>
+      <td class="num-cell cur2526">1.452,17 €</td>
+      <td class="num-cell prev">1.308,01 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +11.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Ecología (0673)</td>
+      <td class="num-cell">36</td>
+      <td class="num-cell cur2526">785,42 €</td>
+      <td class="num-cell prev">1.993,61 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -60.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Avanzados en Botánica (069K)</td>
+      <td class="num-cell">18</td>
+      <td class="num-cell cur2526">2.264,26 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Genética y Biología Celular (069O)</td>
+      <td class="num-cell">36</td>
+      <td class="num-cell cur2526">900,75 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Neurociencia (062K)</td>
+      <td class="num-cell">71</td>
+      <td class="num-cell cur2526">2.121,08 €</td>
+      <td class="num-cell prev">1.641,33 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +29.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Restauración de Ecosistemas (067L)</td>
+      <td class="num-cell">61</td>
+      <td class="num-cell cur2526">202,24 €</td>
+      <td class="num-cell prev">1.437,97 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -85.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Zoología (062P)</td>
+      <td class="num-cell">41</td>
+      <td class="num-cell cur2526">1.956,83 €</td>
+      <td class="num-cell prev">1.781,02 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +9.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias de la Documentación</td>
+      <td class="plan-cell">M.U. en Documentación Fotográfica (066S)</td>
+      <td class="num-cell">17</td>
+      <td class="num-cell cur2526">1.443,20 €</td>
+      <td class="num-cell prev">2.111,05 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -31.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Gestión de la Documentación, Bibliotecas y Archivos (066M)</td>
+      <td class="num-cell">102</td>
+      <td class="num-cell cur2526">1.657,00 €</td>
+      <td class="num-cell prev">1.274,73 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +30.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias de la Información</td>
+      <td class="plan-cell">M.U. en Comunicación Audiovisual para la Era Digital (062T)</td>
+      <td class="num-cell">45</td>
+      <td class="num-cell cur2526">2.013,64 €</td>
+      <td class="num-cell prev">2.537,61 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -20.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Comunicación de las Organizaciones (061A)</td>
+      <td class="num-cell">49</td>
+      <td class="num-cell cur2526">2.342,52 €</td>
+      <td class="num-cell prev">2.569,09 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -8.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Comunicación Social (0647)</td>
+      <td class="num-cell">52</td>
+      <td class="num-cell cur2526">3.728,91 €</td>
+      <td class="num-cell prev">3.423,30 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +8.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Escritura Creativa (061H)</td>
+      <td class="num-cell">40</td>
+      <td class="num-cell cur2526">1.677,55 €</td>
+      <td class="num-cell prev">2.232,77 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -24.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Avanzados en Comunicación Política (060K)</td>
+      <td class="num-cell">52</td>
+      <td class="num-cell cur2526">1.549,51 €</td>
+      <td class="num-cell prev">1.672,18 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -7.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Investigación en Periodismo: Discurso y Comunicación (068O)</td>
+      <td class="num-cell">20</td>
+      <td class="num-cell cur2526">2.395,24 €</td>
+      <td class="num-cell prev">1.754,25 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +36.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Patrimonio Audiovisual (065F)</td>
+      <td class="num-cell">27</td>
+      <td class="num-cell cur2526">2.707,43 €</td>
+      <td class="num-cell prev">1.419,94 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +90.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Periodismo Multimedia Profesional (068P)</td>
+      <td class="num-cell">41</td>
+      <td class="num-cell cur2526">1.353,37 €</td>
+      <td class="num-cell prev">1.584,62 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -14.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Económicas y Empresariales</td>
+      <td class="plan-cell">M.U. en Administración y Dirección de Empresas – MBA (0626)</td>
+      <td class="num-cell">43</td>
+      <td class="num-cell cur2526">1.283,83 €</td>
+      <td class="num-cell prev">2.712,35 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -52.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Administración y Dirección de Empresas – MBA (069F)</td>
+      <td class="num-cell">32</td>
+      <td class="num-cell cur2526">5.148,17 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Auditoría y Contabilidad (067G)</td>
+      <td class="num-cell">38</td>
+      <td class="num-cell cur2526">1.689,22 €</td>
+      <td class="num-cell prev">2.987,04 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -43.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Banca y Finanzas Cuantitativas (0620)</td>
+      <td class="num-cell">38</td>
+      <td class="num-cell cur2526">537,69 €</td>
+      <td class="num-cell prev">399,43 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +34.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Ciencias Actuariales y Financieras (066A)</td>
+      <td class="num-cell">82</td>
+      <td class="num-cell cur2526">2.154,59 €</td>
+      <td class="num-cell prev">2.125,17 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +1.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Economía (068Y)</td>
+      <td class="num-cell">41</td>
+      <td class="num-cell cur2526">2.377,53 €</td>
+      <td class="num-cell prev">4.130,80 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -42.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Economía Internacional y Desarrollo (062V)</td>
+      <td class="num-cell">56</td>
+      <td class="num-cell cur2526">2.291,88 €</td>
+      <td class="num-cell prev">2.561,31 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -10.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Economía y Gestión de la Innovación (062W)</td>
+      <td class="num-cell">35</td>
+      <td class="num-cell cur2526">1.050,18 €</td>
+      <td class="num-cell prev">905,52 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +16.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estrategias y Tecnologías para el Desarrollo (066I)</td>
+      <td class="num-cell">91</td>
+      <td class="num-cell cur2526">1.258,03 €</td>
+      <td class="num-cell prev">1.225,44 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +2.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Finanzas de Empresa (067R)</td>
+      <td class="num-cell">67</td>
+      <td class="num-cell cur2526">2.216,01 €</td>
+      <td class="num-cell prev">2.275,95 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -2.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Investigación en Dirección de Empresas, Marketing y Sociedad (065C)</td>
+      <td class="num-cell">26</td>
+      <td class="num-cell cur2526">3.259,11 €</td>
+      <td class="num-cell prev">2.689,15 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +21.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Logística y Gestión Económica de la Defensa (067O)</td>
+      <td class="num-cell">20</td>
+      <td class="num-cell cur2526">2.726,59 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Físicas</td>
+      <td class="plan-cell">M.U. en Astrofísica (062B)</td>
+      <td class="num-cell">33</td>
+      <td class="num-cell cur2526">1.624,96 €</td>
+      <td class="num-cell prev">1.474,11 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +10.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Energía (062D)</td>
+      <td class="num-cell">30</td>
+      <td class="num-cell cur2526">1.794,74 €</td>
+      <td class="num-cell prev">2.477,86 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -27.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Física Biomédica (062E)</td>
+      <td class="num-cell">26</td>
+      <td class="num-cell cur2526">2.264,12 €</td>
+      <td class="num-cell prev">1.922,37 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +17.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Física Nuclear (0687)</td>
+      <td class="num-cell">40</td>
+      <td class="num-cell cur2526">294,87 €</td>
+      <td class="num-cell prev">296,24 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Física Teórica (062F)</td>
+      <td class="num-cell">30</td>
+      <td class="num-cell cur2526">1.702,88 €</td>
+      <td class="num-cell prev">1.903,90 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -10.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Meteorología y Geofísica (062I)</td>
+      <td class="num-cell">35</td>
+      <td class="num-cell cur2526">1.646,62 €</td>
+      <td class="num-cell prev">1.804,67 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -8.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Nanofísica y Materiales Avanzados (062J)</td>
+      <td class="num-cell">18</td>
+      <td class="num-cell cur2526">1.702,22 €</td>
+      <td class="num-cell prev">1.705,45 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Nuevas Tecnologías Electrónicas y Fotónicas (066O)</td>
+      <td class="num-cell">22</td>
+      <td class="num-cell cur2526">1.790,69 €</td>
+      <td class="num-cell prev">1.540,52 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +16.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Geológicas</td>
+      <td class="plan-cell">M.U. en Exploración de Recursos Minerales y Energéticos (068V)</td>
+      <td class="num-cell">31</td>
+      <td class="num-cell cur2526">1.522,85 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Geología Ambiental (065V)</td>
+      <td class="num-cell">38</td>
+      <td class="num-cell cur2526">1.959,05 €</td>
+      <td class="num-cell prev">1.903,52 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +2.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Ingeniería Geológica (063M)</td>
+      <td class="num-cell">27</td>
+      <td class="num-cell cur2526">1.872,99 €</td>
+      <td class="num-cell prev">2.099,95 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -10.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Paleontología Avanzada (065W)</td>
+      <td class="num-cell">24</td>
+      <td class="num-cell cur2526">1.129,20 €</td>
+      <td class="num-cell prev">1.296,19 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -12.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Matemáticas</td>
+      <td class="plan-cell">M.U. en Estadísticas Oficiales e Indicadores Sociales y Económicos (067S)</td>
+      <td class="num-cell">24</td>
+      <td class="num-cell cur2526">1.528,38 €</td>
+      <td class="num-cell prev">2.330,63 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -34.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Ingeniería Matemática (0648)</td>
+      <td class="num-cell">33</td>
+      <td class="num-cell cur2526">1.895,25 €</td>
+      <td class="num-cell prev">1.222,64 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +55.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Matemáticas Avanzadas (061L)</td>
+      <td class="num-cell">30</td>
+      <td class="num-cell cur2526">1.834,35 €</td>
+      <td class="num-cell prev">1.784,30 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +2.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Tratamiento Estadístico Computacional de la Información (063U)</td>
+      <td class="num-cell">50</td>
+      <td class="num-cell cur2526">1.086,95 €</td>
+      <td class="num-cell prev">924,50 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +17.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Políticas y Sociología</td>
+      <td class="plan-cell">M.U. en Análisis Político (066G)</td>
+      <td class="num-cell">31</td>
+      <td class="num-cell cur2526">1.537,92 €</td>
+      <td class="num-cell prev">2.571,03 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -40.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Análisis Sociocultural del Conocimiento y de la Comunicación (069A)</td>
+      <td class="num-cell">23</td>
+      <td class="num-cell cur2526">1.376,42 €</td>
+      <td class="num-cell prev">1.404,28 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -2.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Avanzados en Antropología Social y Cultural (066Z)</td>
+      <td class="num-cell">34</td>
+      <td class="num-cell cur2526">2.451,79 €</td>
+      <td class="num-cell prev">1.993,81 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +23.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Avanzados en Trabajo y Empleo (066L)</td>
+      <td class="num-cell">27</td>
+      <td class="num-cell cur2526">1.989,43 €</td>
+      <td class="num-cell prev">1.705,59 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +16.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Contemporáneos de América Latina (068W)</td>
+      <td class="num-cell">29</td>
+      <td class="num-cell cur2526">2.299,77 €</td>
+      <td class="num-cell prev">3.235,04 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -28.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios de Género (065Q)</td>
+      <td class="num-cell">61</td>
+      <td class="num-cell cur2526">1.988,82 €</td>
+      <td class="num-cell prev">1.741,58 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +14.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios sobre Nacionalismo e Identidades Nacionales (068B)</td>
+      <td class="num-cell">24</td>
+      <td class="num-cell cur2526">2.231,13 €</td>
+      <td class="num-cell prev">1.796,96 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +24.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Gobierno y Administración Pública (0652)</td>
+      <td class="num-cell">42</td>
+      <td class="num-cell cur2526">3.269,48 €</td>
+      <td class="num-cell prev">2.719,54 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +20.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en La Unión Europea y el Mediterráneo (066J)</td>
+      <td class="num-cell">27</td>
+      <td class="num-cell cur2526">1.960,52 €</td>
+      <td class="num-cell prev">2.458,21 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -20.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Metodología de la Investigación en Ciencias Sociales (063A)</td>
+      <td class="num-cell">63</td>
+      <td class="num-cell cur2526">1.230,26 €</td>
+      <td class="num-cell prev">1.287,87 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -4.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en RRII: Gobernanza Global y Estudios Regionales (068T)</td>
+      <td class="num-cell">53</td>
+      <td class="num-cell cur2526">1.606,46 €</td>
+      <td class="num-cell prev">2.488,05 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -35.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Sociología Aplicada: Problemas Sociales (0698)</td>
+      <td class="num-cell">65</td>
+      <td class="num-cell cur2526">1.071,48 €</td>
+      <td class="num-cell prev">1.316,73 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -18.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Teoría Política y Cultura Democrática (065U)</td>
+      <td class="num-cell">25</td>
+      <td class="num-cell cur2526">1.931,80 €</td>
+      <td class="num-cell prev">2.246,94 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -14.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Químicas</td>
+      <td class="plan-cell">M.U. en Bioquímica, Biología Molecular y Biomedicina (060A)</td>
+      <td class="num-cell">57</td>
+      <td class="num-cell cur2526">2.333,98 €</td>
+      <td class="num-cell prev">2.180,75 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +7.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Ciencias y Tecnologías Analíticas y Bioanalíticas (068X)</td>
+      <td class="num-cell">30</td>
+      <td class="num-cell cur2526">1.420,54 €</td>
+      <td class="num-cell prev">1.474,18 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -3.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Ingeniería Química: Ingeniería de Procesos (063L)</td>
+      <td class="num-cell">62</td>
+      <td class="num-cell cur2526">844,54 €</td>
+      <td class="num-cell prev">1.127,74 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -25.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Química de Materiales para el Futuro (069H)</td>
+      <td class="num-cell">25</td>
+      <td class="num-cell cur2526">1.377,03 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Química Orgánica (067D)</td>
+      <td class="num-cell">33</td>
+      <td class="num-cell cur2526">478,51 €</td>
+      <td class="num-cell prev">448,92 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +6.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Comercio y Turismo</td>
+      <td class="plan-cell">M.U. en Comercio Electrónico (062S)</td>
+      <td class="num-cell">44</td>
+      <td class="num-cell cur2526">2.032,68 €</td>
+      <td class="num-cell prev">3.257,39 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -37.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Consumo y Comercio (064Q)</td>
+      <td class="num-cell">42</td>
+      <td class="num-cell cur2526">3.085,61 €</td>
+      <td class="num-cell prev">2.946,53 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Dirección y Gestión de Empresas Hoteleras (062U)</td>
+      <td class="num-cell">46</td>
+      <td class="num-cell cur2526">2.697,31 €</td>
+      <td class="num-cell prev">1.915,52 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +40.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Planificación y Gestión de Destinos Turísticos (064W)</td>
+      <td class="num-cell">53</td>
+      <td class="num-cell cur2526">1.938,70 €</td>
+      <td class="num-cell prev">2.131,57 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -9.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Derecho</td>
+      <td class="plan-cell">M.U. en Acceso al Ejercicio de la Abogacía y de la Procura (068J)</td>
+      <td class="num-cell">332</td>
+      <td class="num-cell cur2526">413,27 €</td>
+      <td class="num-cell prev">349,54 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +18.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Derecho Internacional (0678)</td>
+      <td class="num-cell">32</td>
+      <td class="num-cell cur2526">2.943,73 €</td>
+      <td class="num-cell prev">2.974,04 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -1.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Derecho Parlamentario, Elecciones y Estudios Legislativos (068U)</td>
+      <td class="num-cell">19</td>
+      <td class="num-cell cur2526">2.988,26 €</td>
+      <td class="num-cell prev">2.911,35 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +2.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Avanzados en Derecho Financiero y Tributario (0695)</td>
+      <td class="num-cell">25</td>
+      <td class="num-cell cur2526">2.548,86 €</td>
+      <td class="num-cell prev">2.470,67 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +3.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Medio Ambiente: Dimensiones Humanas y Socioeconómicas (0639)</td>
+      <td class="num-cell">25</td>
+      <td class="num-cell cur2526">3.610,69 €</td>
+      <td class="num-cell prev">3.030,63 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +19.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Educación</td>
+      <td class="plan-cell">M.U. en Investigación e Innovación sobre Enseñanza y Aprendizaje (068R)</td>
+      <td class="num-cell">13</td>
+      <td class="num-cell cur2526">3.018,56 €</td>
+      <td class="num-cell prev">2.379,56 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +26.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Arteterapia y Educación Artística para la Inclusión (067Y)</td>
+      <td class="num-cell">52</td>
+      <td class="num-cell cur2526">1.305,26 €</td>
+      <td class="num-cell prev">1.130,92 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +15.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Atención Temprana: Prevención, Detección e Intervención (064N)</td>
+      <td class="num-cell">49</td>
+      <td class="num-cell cur2526">1.901,64 €</td>
+      <td class="num-cell prev">1.771,58 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +7.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Educación Especial (062X)</td>
+      <td class="num-cell">42</td>
+      <td class="num-cell cur2526">1.404,57 €</td>
+      <td class="num-cell prev">1.190,13 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +18.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Avanzados en Educación Social (066H)</td>
+      <td class="num-cell">28</td>
+      <td class="num-cell cur2526">1.781,60 €</td>
+      <td class="num-cell prev">2.269,91 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -21.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Formación del Profesorado de Educación Secundaria (0633)</td>
+      <td class="num-cell">546</td>
+      <td class="num-cell cur2526">683,11 €</td>
+      <td class="num-cell prev">619,54 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +10.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Investigación en Educación (064I)</td>
+      <td class="num-cell">24</td>
+      <td class="num-cell cur2526">2.110,13 €</td>
+      <td class="num-cell prev">2.357,49 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -10.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Psicopedagogía (067B)</td>
+      <td class="num-cell">48</td>
+      <td class="num-cell cur2526">1.286,90 €</td>
+      <td class="num-cell prev">1.207,84 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +6.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Enfermería, Fisioterapia y Podología</td>
+      <td class="plan-cell">M.U. en Investigación en Cuidados de Salud (066U)</td>
+      <td class="num-cell">45</td>
+      <td class="num-cell cur2526">1.906,88 €</td>
+      <td class="num-cell prev">1.480,47 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +28.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Estudios Estadísticos</td>
+      <td class="plan-cell">M.U. en Bioestadística (064V)</td>
+      <td class="num-cell">34</td>
+      <td class="num-cell cur2526">1.216,66 €</td>
+      <td class="num-cell prev">1.519,68 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -19.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Ciencia de Datos e Inteligencia de Negocios (069D)</td>
+      <td class="num-cell">54</td>
+      <td class="num-cell cur2526">2.421,04 €</td>
+      <td class="num-cell prev">2.730,46 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -11.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Farmacia</td>
+      <td class="plan-cell">M.U. en Análisis Sanitarios (0656)</td>
+      <td class="num-cell">55</td>
+      <td class="num-cell cur2526">1.354,87 €</td>
+      <td class="num-cell prev">1.444,34 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -6.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Biomateriales (066T)</td>
+      <td class="num-cell">36</td>
+      <td class="num-cell cur2526">2.058,01 €</td>
+      <td class="num-cell prev">2.552,33 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -19.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Descubrimiento de Fármacos (063E)</td>
+      <td class="num-cell">48</td>
+      <td class="num-cell cur2526">817,01 €</td>
+      <td class="num-cell prev">872,15 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -6.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Farmacia y Tecnología Farmacéutica (063F)</td>
+      <td class="num-cell">16</td>
+      <td class="num-cell cur2526">2.693,74 €</td>
+      <td class="num-cell prev">3.580,66 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -24.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Microbiología y Parasitología: Investigación y Desarrollo (0696)</td>
+      <td class="num-cell">31</td>
+      <td class="num-cell cur2526">2.128,89 €</td>
+      <td class="num-cell prev">1.788,63 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +19.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Filología</td>
+      <td class="plan-cell">Doble Máster en Lengua Francesa Aplicada y Formación del Profesorado (DM00)</td>
+      <td class="num-cell">38</td>
+      <td class="num-cell cur2526">990,52 €</td>
+      <td class="num-cell prev">811,03 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +22.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Ciencias de las Religiones (0676)</td>
+      <td class="num-cell">37</td>
+      <td class="num-cell cur2526">1.986,02 €</td>
+      <td class="num-cell prev">1.618,58 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +22.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Español como Segunda Lengua (0660)</td>
+      <td class="num-cell">73</td>
+      <td class="num-cell cur2526">2.255,41 €</td>
+      <td class="num-cell prev">2.069,34 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +9.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Clásicos (067Q)</td>
+      <td class="num-cell">28</td>
+      <td class="num-cell cur2526">804,21 €</td>
+      <td class="num-cell prev">1.042,76 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -22.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Contemporáneos sobre Mundo Árabe y Comunidades Musulmanas (069P)</td>
+      <td class="num-cell">16</td>
+      <td class="num-cell cur2526">1.898,29 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Interculturales Europeos (0658)</td>
+      <td class="num-cell">27</td>
+      <td class="num-cell cur2526">627,71 €</td>
+      <td class="num-cell prev">300,48 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +108.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Literarios (065D)</td>
+      <td class="num-cell">75</td>
+      <td class="num-cell cur2526">1.572,33 €</td>
+      <td class="num-cell prev">1.673,74 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -6.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Investigación en Lengua Española (0659)</td>
+      <td class="num-cell">18</td>
+      <td class="num-cell cur2526">2.312,89 €</td>
+      <td class="num-cell prev">1.668,28 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +38.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Letras Digitales: Estudios Avanzados en Textualidad (064T)</td>
+      <td class="num-cell">38</td>
+      <td class="num-cell cur2526">1.268,26 €</td>
+      <td class="num-cell prev">1.122,66 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +13.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Lingüística Inglesa: Nuevas Aplicaciones y Comunicación (063Q)</td>
+      <td class="num-cell">36</td>
+      <td class="num-cell cur2526">1.252,03 €</td>
+      <td class="num-cell prev">1.528,38 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -18.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Lingüística y Tecnologías (067W)</td>
+      <td class="num-cell">23</td>
+      <td class="num-cell cur2526">1.041,84 €</td>
+      <td class="num-cell prev">1.464,76 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -28.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Lingüística y Tecnologías (069M)</td>
+      <td class="num-cell">31</td>
+      <td class="num-cell cur2526">1.592,53 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Literatura Española (0661)</td>
+      <td class="num-cell">24</td>
+      <td class="num-cell cur2526">1.817,40 €</td>
+      <td class="num-cell prev">1.580,61 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +15.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Literatura Hispanoamericana (0677)</td>
+      <td class="num-cell">29</td>
+      <td class="num-cell cur2526">2.408,05 €</td>
+      <td class="num-cell prev">2.083,74 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +15.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Teatro y Artes Escénicas (066N)</td>
+      <td class="num-cell">91</td>
+      <td class="num-cell cur2526">1.674,92 €</td>
+      <td class="num-cell prev">1.779,72 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -5.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Traducción Audiovisual y Localización (066D)</td>
+      <td class="num-cell">45</td>
+      <td class="num-cell cur2526">1.015,48 €</td>
+      <td class="num-cell prev">910,80 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +11.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Traducción Literaria (066F)</td>
+      <td class="num-cell">47</td>
+      <td class="num-cell cur2526">1.844,12 €</td>
+      <td class="num-cell prev">1.574,05 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +17.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. Hispano Francés en Lengua Francesa Aplicada (0622)</td>
+      <td class="num-cell">22</td>
+      <td class="num-cell cur2526">1.405,99 €</td>
+      <td class="num-cell prev">1.244,27 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +13.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Filosofía</td>
+      <td class="plan-cell">M.U. en Epistemología de las Ciencias Naturales y Sociales (068Z)</td>
+      <td class="num-cell">16</td>
+      <td class="num-cell cur2526">1.826,19 €</td>
+      <td class="num-cell prev">2.344,61 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -22.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estética Contemporánea (068Q)</td>
+      <td class="num-cell">41</td>
+      <td class="num-cell cur2526">1.804,05 €</td>
+      <td class="num-cell prev">1.457,57 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +23.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Avanzados en Filosofía (0662)</td>
+      <td class="num-cell">42</td>
+      <td class="num-cell cur2526">1.500,41 €</td>
+      <td class="num-cell prev">1.760,73 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -14.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Ética Aplicada (066B)</td>
+      <td class="num-cell">15</td>
+      <td class="num-cell cur2526">1.657,93 €</td>
+      <td class="num-cell prev">1.518,90 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +9.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Pensamiento Español e Iberoamericano (060T)</td>
+      <td class="num-cell">12</td>
+      <td class="num-cell cur2526">1.725,60 €</td>
+      <td class="num-cell prev">2.229,81 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -22.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Psicoanálisis y Teoría de la Cultura (069B)</td>
+      <td class="num-cell">30</td>
+      <td class="num-cell cur2526">2.234,11 €</td>
+      <td class="num-cell prev">2.371,09 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -5.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Geografía e Historia</td>
+      <td class="plan-cell">M.U. en Ciudades Inteligentes y Sostenibles (067F)</td>
+      <td class="num-cell">42</td>
+      <td class="num-cell cur2526">2.310,19 €</td>
+      <td class="num-cell prev">2.564,35 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -9.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en el Patrimonio Cultural en el Siglo XXI (065H)</td>
+      <td class="num-cell">58</td>
+      <td class="num-cell cur2526">1.522,28 €</td>
+      <td class="num-cell prev">1.470,10 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +3.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Avanzados de Museos y Patrimonio Histórico (0665)</td>
+      <td class="num-cell">69</td>
+      <td class="num-cell cur2526">1.038,99 €</td>
+      <td class="num-cell prev">1.267,67 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -18.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Avanzados en Historia del Arte Español (0693)</td>
+      <td class="num-cell">26</td>
+      <td class="num-cell cur2526">1.431,83 €</td>
+      <td class="num-cell prev">1.148,28 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +24.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Estudios Medievales (060Z)</td>
+      <td class="num-cell">29</td>
+      <td class="num-cell cur2526">1.635,46 €</td>
+      <td class="num-cell prev">2.128,08 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -23.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Historia Contemporánea (068G)</td>
+      <td class="num-cell">62</td>
+      <td class="num-cell cur2526">726,09 €</td>
+      <td class="num-cell prev">685,41 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +5.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Historia de la Monarquía Hispánica (0692)</td>
+      <td class="num-cell">23</td>
+      <td class="num-cell cur2526">1.536,35 €</td>
+      <td class="num-cell prev">1.484,70 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +3.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Historia del Arte Contemporáneo y Cultura Visual (068C)</td>
+      <td class="num-cell">66</td>
+      <td class="num-cell cur2526">1.071,68 €</td>
+      <td class="num-cell prev">1.101,54 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -2.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Historia y Antropología de América (060M)</td>
+      <td class="num-cell">23</td>
+      <td class="num-cell cur2526">1.918,59 €</td>
+      <td class="num-cell prev">1.891,07 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +1.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Historia y Ciencias de la Antigüedad (0671)</td>
+      <td class="num-cell">44</td>
+      <td class="num-cell cur2526">1.090,24 €</td>
+      <td class="num-cell prev">830,84 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +31.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Investigación Arqueológica (067N)</td>
+      <td class="num-cell">25</td>
+      <td class="num-cell cur2526">1.537,63 €</td>
+      <td class="num-cell prev">1.391,35 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +10.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Música Española e Hispanoamericana (060N)</td>
+      <td class="num-cell">20</td>
+      <td class="num-cell cur2526">1.758,54 €</td>
+      <td class="num-cell prev">1.504,06 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +16.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Patrimonio Histórico Escrito (064P)</td>
+      <td class="num-cell">31</td>
+      <td class="num-cell cur2526">1.245,70 €</td>
+      <td class="num-cell prev">657,83 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +89.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Tecnologías de la Información Geográfica (0690)</td>
+      <td class="num-cell">41</td>
+      <td class="num-cell cur2526">1.581,82 €</td>
+      <td class="num-cell prev">1.437,65 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +10.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Informática</td>
+      <td class="plan-cell">M.U. en Ingeniería de Sistemas y de Control (060J)</td>
+      <td class="num-cell">56</td>
+      <td class="num-cell cur2526">997,09 €</td>
+      <td class="num-cell prev">1.063,20 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -6.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Ingeniería Informática (066Y)</td>
+      <td class="num-cell">47</td>
+      <td class="num-cell cur2526">2.987,85 €</td>
+      <td class="num-cell prev">1.474,43 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +102.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Inteligencia Artificial (069N)</td>
+      <td class="num-cell">27</td>
+      <td class="num-cell cur2526">1.636,68 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Internet de las Cosas (065S)</td>
+      <td class="num-cell">30</td>
+      <td class="num-cell cur2526">1.678,96 €</td>
+      <td class="num-cell prev">2.288,31 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -26.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Métodos Formales en Ingeniería Informática (069Q)</td>
+      <td class="num-cell">11</td>
+      <td class="num-cell cur2526">498,76 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Medicina</td>
+      <td class="plan-cell">M.U. en Audiología (067V)</td>
+      <td class="num-cell">11</td>
+      <td class="num-cell cur2526">4.023,82 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Ciencias Forenses y Criminalística (067T)</td>
+      <td class="num-cell">37</td>
+      <td class="num-cell cur2526">1.987,22 €</td>
+      <td class="num-cell prev">1.663,73 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +19.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Investigación en Ciencias de la Visión (067A)</td>
+      <td class="num-cell">18</td>
+      <td class="num-cell cur2526">624,07 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Investigación en Inmunología (063W)</td>
+      <td class="num-cell">35</td>
+      <td class="num-cell cur2526">1.944,53 €</td>
+      <td class="num-cell prev">1.950,09 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Investigación en Medicina Traslacional (065T)</td>
+      <td class="num-cell">59</td>
+      <td class="num-cell cur2526">2.137,67 €</td>
+      <td class="num-cell prev">1.787,53 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +19.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Nutrición Humana y Dietética Aplicada (061N)</td>
+      <td class="num-cell">51</td>
+      <td class="num-cell cur2526">2.892,32 €</td>
+      <td class="num-cell prev">3.105,96 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -6.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Salud, Integración y Discapacidad (061R)</td>
+      <td class="num-cell">15</td>
+      <td class="num-cell cur2526">2.520,95 €</td>
+      <td class="num-cell prev">2.692,89 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -6.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Odontología</td>
+      <td class="plan-cell">M.U. en Ciencias Odontológicas (0669)</td>
+      <td class="num-cell">36</td>
+      <td class="num-cell cur2526">3.032,31 €</td>
+      <td class="num-cell prev">2.803,76 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +8.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Óptica y Optometría</td>
+      <td class="plan-cell">M.U. en Optometría y Visión (069C)</td>
+      <td class="num-cell">36</td>
+      <td class="num-cell cur2526">1.240,58 €</td>
+      <td class="num-cell prev">1.519,99 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -18.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Tecnologías Ópticas y de la Imagen (060P)</td>
+      <td class="num-cell">28</td>
+      <td class="num-cell cur2526">1.694,15 €</td>
+      <td class="num-cell prev">1.227,52 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +38.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Psicología</td>
+      <td class="plan-cell">M.U. en Psicología del Envejecimiento, Bienestar y Calidad de Vida (067X)</td>
+      <td class="num-cell">27</td>
+      <td class="num-cell cur2526">3.022,99 €</td>
+      <td class="num-cell prev">2.883,31 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Especialización en el Desarrollo Comunicativo y Lingüístico (068I)</td>
+      <td class="num-cell">23</td>
+      <td class="num-cell cur2526">1.024,10 €</td>
+      <td class="num-cell prev">753,57 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +35.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Intervención Logopédica (063H)</td>
+      <td class="num-cell">26</td>
+      <td class="num-cell cur2526">1.346,04 €</td>
+      <td class="num-cell prev">1.713,13 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -21.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Metodología de las Ciencias del Comportamiento y de la Salud (068E)</td>
+      <td class="num-cell">92</td>
+      <td class="num-cell cur2526">485,89 €</td>
+      <td class="num-cell prev">419,09 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +15.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Prevención de Riesgos Laborales (065M)</td>
+      <td class="num-cell">67</td>
+      <td class="num-cell cur2526">1.871,74 €</td>
+      <td class="num-cell prev">1.805,80 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +3.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Psicofarmacología y Drogas de Abuso (061P)</td>
+      <td class="num-cell">44</td>
+      <td class="num-cell cur2526">2.091,64 €</td>
+      <td class="num-cell prev">1.615,75 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +29.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Psicología de la Educación (067K)</td>
+      <td class="num-cell">32</td>
+      <td class="num-cell cur2526">2.583,31 €</td>
+      <td class="num-cell prev">1.999,26 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +29.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Psicología del Trabajo y de las Organizaciones (061Q)</td>
+      <td class="num-cell">48</td>
+      <td class="num-cell cur2526">2.088,95 €</td>
+      <td class="num-cell prev">2.068,53 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +1.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Psicología General Sanitaria (063J)</td>
+      <td class="num-cell">186</td>
+      <td class="num-cell cur2526">608,38 €</td>
+      <td class="num-cell prev">603,14 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +0.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Psicología Social (060E)</td>
+      <td class="num-cell">51</td>
+      <td class="num-cell cur2526">1.398,56 €</td>
+      <td class="num-cell prev">1.592,16 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -12.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Trabajo Social</td>
+      <td class="plan-cell">M.U. en Estudios LGBTIQ+ (066R)</td>
+      <td class="num-cell">31</td>
+      <td class="num-cell cur2526">2.030,54 €</td>
+      <td class="num-cell prev">2.128,38 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -4.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Trabajo Social Comunitario: Gestión y Evaluación (0668)</td>
+      <td class="num-cell">42</td>
+      <td class="num-cell cur2526">1.955,05 €</td>
+      <td class="num-cell prev">1.488,91 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +31.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Veterinaria</td>
+      <td class="plan-cell">M.U. en I+D+I en la Industria Alimentaria (068F)</td>
+      <td class="num-cell">39</td>
+      <td class="num-cell cur2526">2.396,80 €</td>
+      <td class="num-cell prev">1.641,94 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +46.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Producción y Sanidad Animal (066P)</td>
+      <td class="num-cell">37</td>
+      <td class="num-cell cur2526">1.382,97 €</td>
+      <td class="num-cell prev">1.238,15 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +11.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">M.U. en Virología (0618)</td>
+      <td class="num-cell">15</td>
+      <td class="num-cell cur2526">2.141,94 €</td>
+      <td class="num-cell prev">1.996,82 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +7.3%</span></td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DOCTORADO -->
+<div id="tab-doctorado" class="tab-panel">
+  <p class="count-info" id="count-doctorado">44 titulaciones</p>
+  <div class="table-wrap">
+    <table id="tbl-doctorado">
+      <thead><tr>
+        <th>Centro</th>
+        <th>Plan de estudios</th>
+        <th class="num">Estud. 25-26</th>
+        <th class="num">Importe 25-26</th>
+        <th class="num">Importe 24-25</th>
+        <th class="num" style="text-align:center">Variación</th>
+      </tr></thead>
+      <tbody>
+<tr>
+      <td class="fac-cell">Facultad de Bellas Artes</td>
+      <td class="plan-cell">Doctorado en Bellas Artes RD99 (D9AQ)</td>
+      <td class="num-cell">304</td>
+      <td class="num-cell cur2526">269,69 €</td>
+      <td class="num-cell prev">275,66 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -2.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Biológicas</td>
+      <td class="plan-cell">Doctorado en Biología RD99 (D9BA)</td>
+      <td class="num-cell">112</td>
+      <td class="num-cell cur2526">279,35 €</td>
+      <td class="num-cell prev">283,57 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -1.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Bioquímica, Biología Molecular y Biomedicina RD99 (D9BM)</td>
+      <td class="num-cell">51</td>
+      <td class="num-cell cur2526">360,35 €</td>
+      <td class="num-cell prev">363,10 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias de la Documentación</td>
+      <td class="plan-cell">Doctorado en Ciencias de la Documentación RD99 (D9AP)</td>
+      <td class="num-cell">77</td>
+      <td class="num-cell cur2526">287,83 €</td>
+      <td class="num-cell prev">263,22 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +9.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias de la Información</td>
+      <td class="plan-cell">Doct. en Comunicación Audiovisual, Publicidad y RRPP RD99 (D9AL)</td>
+      <td class="num-cell">160</td>
+      <td class="num-cell cur2526">321,04 €</td>
+      <td class="num-cell prev">315,41 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +1.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Periodismo RD99 (D9AK)</td>
+      <td class="num-cell">181</td>
+      <td class="num-cell cur2526">333,54 €</td>
+      <td class="num-cell prev">334,87 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Económicas y Empresariales</td>
+      <td class="plan-cell">Doctorado en Administración y Dirección de Empresas RD99 (D9AR)</td>
+      <td class="num-cell">61</td>
+      <td class="num-cell cur2526">358,49 €</td>
+      <td class="num-cell prev">364,81 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -1.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Economía RD99 (D9AA)</td>
+      <td class="num-cell">67</td>
+      <td class="num-cell cur2526">279,55 €</td>
+      <td class="num-cell prev">293,89 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -4.9%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Físicas</td>
+      <td class="plan-cell">Doctorado en Astrofísica RD99 (D9AE)</td>
+      <td class="num-cell">72</td>
+      <td class="num-cell cur2526">349,21 €</td>
+      <td class="num-cell prev">327,58 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +6.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Física RD99 (D9AD)</td>
+      <td class="num-cell">257</td>
+      <td class="num-cell cur2526">337,26 €</td>
+      <td class="num-cell prev">308,69 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +9.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Geológicas</td>
+      <td class="plan-cell">Doctorado en Geología e Ingeniería Geológica RD99 (D9AJ)</td>
+      <td class="num-cell">81</td>
+      <td class="num-cell cur2526">319,64 €</td>
+      <td class="num-cell prev">262,70 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +21.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Matemáticas</td>
+      <td class="plan-cell">Doctorado en Investigación Matemática RD99 (D9BE)</td>
+      <td class="num-cell">55</td>
+      <td class="num-cell cur2526">251,78 €</td>
+      <td class="num-cell prev">223,59 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +12.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Políticas y Sociología</td>
+      <td class="plan-cell">Ciencias Políticas y de la Administración y RRII RD99 (D9AB)</td>
+      <td class="num-cell">247</td>
+      <td class="num-cell cur2526">296,98 €</td>
+      <td class="num-cell prev">300,66 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -1.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Sociología y Antropología RD99 (D9AO)</td>
+      <td class="num-cell">173</td>
+      <td class="num-cell cur2526">300,38 €</td>
+      <td class="num-cell prev">315,22 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -4.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Ciencias Químicas</td>
+      <td class="plan-cell">Doctorado en Bioquímica, Biología Molecular y Biomedicina RD99 (D9BM_Q)</td>
+      <td class="num-cell">69</td>
+      <td class="num-cell cur2526">316,97 €</td>
+      <td class="num-cell prev">—</td>
+      <td class="num-cell delta"><span class="badge new">Nuevo</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Ingeniería Química RD99 (D9BN)</td>
+      <td class="num-cell">52</td>
+      <td class="num-cell cur2526">364,96 €</td>
+      <td class="num-cell prev">322,08 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +13.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Química Avanzada RD99 (D9BL)</td>
+      <td class="num-cell">100</td>
+      <td class="num-cell cur2526">315,56 €</td>
+      <td class="num-cell prev">290,47 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +8.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Derecho</td>
+      <td class="plan-cell">Doctorado en Derecho RD99 (D9BH)</td>
+      <td class="num-cell">316</td>
+      <td class="num-cell cur2526">320,85 €</td>
+      <td class="num-cell prev">314,58 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +2.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Educación</td>
+      <td class="plan-cell">Doctorado en Educación RD99 (D9AS)</td>
+      <td class="num-cell">165</td>
+      <td class="num-cell cur2526">310,86 €</td>
+      <td class="num-cell prev">299,00 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Enfermería, Fisioterapia y Podología</td>
+      <td class="plan-cell">Doctorado en Cuidados en Salud RD99 (D9AT)</td>
+      <td class="num-cell">89</td>
+      <td class="num-cell cur2526">377,61 €</td>
+      <td class="num-cell prev">357,61 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +5.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Estudios Estadísticos</td>
+      <td class="plan-cell">Doctorado en Análisis de Datos (Data Science) RD99 (D9BV)</td>
+      <td class="num-cell">56</td>
+      <td class="num-cell cur2526">319,89 €</td>
+      <td class="num-cell prev">299,93 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +6.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Farmacia</td>
+      <td class="plan-cell">Doctorado en Farmacia RD99 (D9BI)</td>
+      <td class="num-cell">162</td>
+      <td class="num-cell cur2526">343,43 €</td>
+      <td class="num-cell prev">322,01 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +6.7%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Microbiología y Parasitología RD99 (D9BJ)</td>
+      <td class="num-cell">57</td>
+      <td class="num-cell cur2526">310,49 €</td>
+      <td class="num-cell prev">311,99 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Filología</td>
+      <td class="plan-cell">Doctorado en Ciencias de las Religiones RD99 (D9A4)</td>
+      <td class="num-cell">71</td>
+      <td class="num-cell cur2526">353,21 €</td>
+      <td class="num-cell prev">349,14 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +1.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Estudios Literarios RD99 (D9AV)</td>
+      <td class="num-cell">130</td>
+      <td class="num-cell cur2526">334,20 €</td>
+      <td class="num-cell prev">333,15 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +0.3%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Estudios Teatrales RD99 (D9A6)</td>
+      <td class="num-cell">76</td>
+      <td class="num-cell cur2526">323,77 €</td>
+      <td class="num-cell prev">338,88 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -4.5%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Lengua Española y sus Literaturas RD99 (D9AX)</td>
+      <td class="num-cell">106</td>
+      <td class="num-cell cur2526">349,52 €</td>
+      <td class="num-cell prev">317,16 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +10.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Lingüística Teórica y Aplicada RD99 (D9BU)</td>
+      <td class="num-cell">58</td>
+      <td class="num-cell cur2526">340,00 €</td>
+      <td class="num-cell prev">340,13 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -0.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Literatura Hispanoamericana RD99 (D9AZ)</td>
+      <td class="num-cell">57</td>
+      <td class="num-cell cur2526">337,44 €</td>
+      <td class="num-cell prev">344,88 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -2.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Filosofía</td>
+      <td class="plan-cell">Doctorado en Filosofía RD99 (D9AC)</td>
+      <td class="num-cell">227</td>
+      <td class="num-cell cur2526">276,93 €</td>
+      <td class="num-cell prev">288,60 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -4.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Geografía e Historia</td>
+      <td class="plan-cell">Doctorado en Geografía RD99 (D9AG)</td>
+      <td class="num-cell">58</td>
+      <td class="num-cell cur2526">314,62 €</td>
+      <td class="num-cell prev">291,78 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +7.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Historia Contemporánea RD99 (D9BD)</td>
+      <td class="num-cell">64</td>
+      <td class="num-cell cur2526">310,33 €</td>
+      <td class="num-cell prev">266,13 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +16.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Historia del Arte RD99 (D9AH)</td>
+      <td class="num-cell">100</td>
+      <td class="num-cell cur2526">289,81 €</td>
+      <td class="num-cell prev">258,61 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +12.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Historia y Arqueología RD99 (D9AF)</td>
+      <td class="num-cell">144</td>
+      <td class="num-cell cur2526">316,80 €</td>
+      <td class="num-cell prev">309,37 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +2.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Musicología (D9BX)</td>
+      <td class="num-cell">79</td>
+      <td class="num-cell cur2526">347,18 €</td>
+      <td class="num-cell prev">326,97 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +6.2%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Informática</td>
+      <td class="plan-cell">Doctorado en Ingeniería Informática RD99 (D9BK)</td>
+      <td class="num-cell">100</td>
+      <td class="num-cell cur2526">299,37 €</td>
+      <td class="num-cell prev">287,85 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +4.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Medicina</td>
+      <td class="plan-cell">Doctorado en Ciencias de la Visión (D9BZ)</td>
+      <td class="num-cell">57</td>
+      <td class="num-cell cur2526">267,53 €</td>
+      <td class="num-cell prev">280,48 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -4.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Investigación Biomédica RD99 (D9AN)</td>
+      <td class="num-cell">229</td>
+      <td class="num-cell cur2526">354,08 €</td>
+      <td class="num-cell prev">332,17 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +6.6%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell"></td>
+      <td class="plan-cell">Doctorado en Investigación en Ciencias Médico-Quirúrgicas RD99 (D9BF)</td>
+      <td class="num-cell">669</td>
+      <td class="num-cell cur2526">291,11 €</td>
+      <td class="num-cell prev">290,07 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +0.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Odontología</td>
+      <td class="plan-cell">Doctorado en Ciencias Odontológicas RD99 (D9BP)</td>
+      <td class="num-cell">124</td>
+      <td class="num-cell cur2526">476,70 €</td>
+      <td class="num-cell prev">388,26 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +22.8%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Óptica y Optometría</td>
+      <td class="plan-cell">Doctorado en Óptica, Optometría y Visión RD99 (D9AW)</td>
+      <td class="num-cell">66</td>
+      <td class="num-cell cur2526">277,02 €</td>
+      <td class="num-cell prev">311,67 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -11.1%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Psicología</td>
+      <td class="plan-cell">Doctorado en Psicología RD99 (D9A1)</td>
+      <td class="num-cell">190</td>
+      <td class="num-cell cur2526">301,11 €</td>
+      <td class="num-cell prev">297,01 €</td>
+      <td class="num-cell delta"><span class="badge up">▲ +1.4%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Trabajo Social</td>
+      <td class="plan-cell">Doctorado en Trabajo Social RD99 (D9A2)</td>
+      <td class="num-cell">53</td>
+      <td class="num-cell cur2526">282,66 €</td>
+      <td class="num-cell prev">307,14 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -8.0%</span></td>
+    </tr>
+<tr>
+      <td class="fac-cell">Facultad de Veterinaria</td>
+      <td class="plan-cell">Doctorado en Veterinaria RD99 (D9A3)</td>
+      <td class="num-cell">176</td>
+      <td class="num-cell cur2526">318,14 €</td>
+      <td class="num-cell prev">325,67 €</td>
+      <td class="num-cell delta"><span class="badge dn">▼ -2.3%</span></td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Datos facilitados por el
+  <a href="https://ucm.es/cii" target="_blank" rel="noopener">Centro de Inteligencia Institucional</a>
+  — <a href="https://www.ucm.es/portaldetransparencia/ingresos-estudiante" target="_blank" rel="noopener">Portal de Transparencia UCM</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+// ── Tab switching ──────────────────────────────────────────────
+let currentTab = "grado";
+function switchTab(name, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.add("active");
+  btn.classList.add("active");
+  currentTab = name;
+  filterTable(document.getElementById("search-input").value);
+}
+
+// ── Search / filter ────────────────────────────────────────────
+function filterTable(q) {
+  const tbl = document.getElementById("tbl-" + currentTab);
+  const rows = tbl.querySelectorAll("tbody tr");
+  const term = q.trim().toLowerCase();
+  let visible = 0;
+  // We need to handle fac rowspan logic: carry last fac text
+  let lastFacText = "";
+  rows.forEach(tr => {
+    const facCell = tr.querySelector(".fac-cell");
+    if (facCell && facCell.textContent.trim()) lastFacText = facCell.textContent.trim().toLowerCase();
+    const rowText = tr.textContent.toLowerCase();
+    const match = !term || rowText.includes(term) || lastFacText.includes(term);
+    tr.classList.toggle("hidden", !match);
+    if (match) visible++;
+  });
+  document.getElementById("count-" + currentTab).textContent = visible + " titulaciones" + (term ? " encontradas" : "");
+}
+
+// ── Export helpers ─────────────────────────────────────────────
+function getTableRows() {
+  const tbl = document.getElementById("tbl-" + currentTab);
+  const rows = [];
+  rows.push(["Centro","Plan de estudios","Estud. 25-26","Importe 25-26","Importe 24-25","Variación"]);
+  let lastFac = "";
+  tbl.querySelectorAll("tbody tr:not(.hidden)").forEach(tr => {
+    const tds = tr.querySelectorAll("td");
+    const fac = tds[0].textContent.trim() || lastFac;
+    if (tds[0].textContent.trim()) lastFac = fac;
+    const plan = tds[1].textContent.trim();
+    const n    = tds[2].textContent.trim();
+    const imp1 = tds[3].textContent.trim();
+    const imp0 = tds[4].textContent.trim();
+    const delta= tds[5].textContent.trim();
+    // numeric parsing
+    const toNum = s => parseFloat(s.replace(" €","").replace(/\./g,"").replace(",",".")) || s;
+    rows.push([fac, plan, parseInt(n.replace(/\./g,"")) || n, toNum(imp1), toNum(imp0), delta]);
+  });
+  return rows;
+}
+
+function exportXLSX() {
+  const rows = getTableRows();
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  ws["!cols"] = [{wch:36},{wch:70},{wch:12},{wch:14},{wch:14},{wch:10}];
+  for (let R = 1; R < rows.length; R++) {
+    ["D","E"].forEach(col => {
+      const addr = col + (R+1);
+      if (ws[addr] && typeof ws[addr].v === "number") ws[addr].z = "#,##0.00";
+    });
+  }
+  const wb = XLSX.utils.book_new();
+  const tabLabel = currentTab.charAt(0).toUpperCase() + currentTab.slice(1);
+  XLSX.utils.book_append_sheet(wb, ws, tabLabel + " 2025-26 vs 2024-25");
+  XLSX.writeFile(wb, "UCM_Matricula_" + tabLabel + "_2526_vs_2425.xlsx");
+}
+
+function exportCSV() {
+  const rows = getTableRows();
+  const csv = "sep=;\r\n" + rows.map(r =>
+    r.map(c => {
+      const s = String(c ?? "");
+      return (s.includes(";") || s.includes('"') || s.includes("\n")) ? `"${s.replace(/"/g,'""')}"`  : s;
+    }).join(";")
+  ).join("\r\n");
+  const blob = new Blob(["\uFEFF" + csv], {type:"text/csv;charset=utf-8;"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  const tabLabel = currentTab.charAt(0).toUpperCase() + currentTab.slice(1);
+  a.download = "UCM_Matricula_" + tabLabel + "_2526_vs_2425.csv";
+  a.click();
+}
+</script>
+</body>
+</html>
